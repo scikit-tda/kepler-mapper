@@ -22,7 +22,7 @@ except ImportError:
     print(
         """To use the plotly visualization tools, you must have the packages igraph, plotly, and ipywidgets installed in your environment."""
         """ It looks like at least one of these is missing.  Please install again with"""
-        """\n\n\t`pip install igraph plotly ipywidgets`\n\nand try again"""
+        """\n\n\t`pip install "kmapper[plotly]"`\n\nand try again"""
     )
     raise
 

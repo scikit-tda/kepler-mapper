@@ -44,30 +44,41 @@ keywords = [
 ]
 
 [project.optional-dependencies]
-testing = [
+# needed for kmapper.plotlyviz: `pip install "kmapper[plotly]"`
+plotly = ["igraph", "plotly", "ipywidgets"]
+
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
     "anywidget",
-    "pytest",     # ~=6.2.5",
-    "networkx",   # ~=2.5.1",
-    "matplotlib", # ~=3.3.4",
+    "networkx",
+    "matplotlib",
     "igraph",
-    "plotly",     # ~=5.3.1",
+    "plotly",
     "ipywidgets",
 ]
-
 docs = [
-    "sktda_docs_config", # latest
-    "sphinx",            # ~=4.2.0",
-    "pandas",            # ~=1.1.5",
-    "sphinx-gallery",    # ~=0.10.0",
+    "sktda_docs_config",
+    "sphinx",
+    "pandas",
+    "sphinx-gallery",
     # for building docs for plotlyviz stuff
-    "networkx",   # ~=2.5.1",
-    "matplotlib", # ~=3.3.4",
+    "networkx",
+    "matplotlib",
     "igraph",
-    "plotly",     # ~=5.3.1",
+    "plotly",
     "ipykernel",
-    "ipywidgets", # ~=7.6.5",
-    "ipython",    # ~=7.16.1",
-    "nbsphinx",   # ~=0.8.7",
+    "ipywidgets",
+    "ipython",
+    "nbsphinx",
+]
+lint = ["ruff"]
+# `uv sync` installs the `dev` group by default
+dev = [
+    { include-group = "test" },
+    { include-group = "docs" },
+    { include-group = "lint" },
 ]
 
 [project.urls]

@@ -1,0 +1,81 @@
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[project]
+authors = [
+    { name = "HJ van Veen", email = "info@mlwave.com" },
+    { name = "Nathaniel Saul", email = "nat@saulgill.com" },
+    { name = "David Eargle", email = "dave@daveeargle.com" },
+    { name = "Sam Mangham" },
+]
+name = "kmapper"
+version = "2.1.0"
+description = "Python implementation of Mapper algorithm for Topological Data Analysis."
+readme = "README.md"
+maintainers = [
+    { name = "Chris Tralie", email = "chris.tralie@gmail.com" },
+    { name = "Michael Catanzaro", email = "catanzaromj@pm.me" },
+]
+requires-python = ">=3.8"
+
+dependencies = ["scikit-learn>=1.2", "numpy>=1.23", "scipy>=1.9", "Jinja2>=3"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+]
+
+keywords = [
+    "mapper",
+    "topology data analysis",
+    "algebraic topology",
+    "unsupervised learning",
+]
+
+[project.optional-dependencies]
+testing = [
+    "anywidget",
+    "pytest",     # ~=6.2.5",
+    "networkx",   # ~=2.5.1",
+    "matplotlib", # ~=3.3.4",
+    "igraph",
+    "plotly",     # ~=5.3.1",
+    "ipywidgets",
+]
+
+docs = [
+    "sktda_docs_config", # latest
+    "sphinx",            # ~=4.2.0",
+    "pandas",            # ~=1.1.5",
+    "sphinx-gallery",    # ~=0.10.0",
+    # for building docs for plotlyviz stuff
+    "networkx",   # ~=2.5.1",
+    "matplotlib", # ~=3.3.4",
+    "igraph",
+    "plotly",     # ~=5.3.1",
+    "ipykernel",
+    "ipywidgets", # ~=7.6.5",
+    "ipython",    # ~=7.16.1",
+    "nbsphinx",   # ~=0.8.7",
+]
+
+[project.urls]
+Homepage = "https://kepler-mapper.scikit-tda.org"
+Documentation = "https://kepler-mapper.scikit-tda.org"
+Repository = "https://github.com/scikit-tda/kepler-mapper"
+Issues = "https://github.com/scikit-tda/kepler-mapper/issues"
+Changelog = "https://github.com/scikit-tda/kepler-mapper/blob/master/RELEASE.md"
+
+[tool.coverage.run]
+branch = true

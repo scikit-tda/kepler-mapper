@@ -21,6 +21,8 @@ maintainers = [
     { name = "Michael Catanzaro", email = "catanzaromj@pm.me" },
 ]
 requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE.txt"]
 
 dependencies = ["scikit-learn>=1.2", "numpy>=1.23", "scipy>=1.9", "Jinja2>=3"]
 
@@ -32,7 +34,6 @@ classifiers = [
     "Intended Audience :: Healthcare Industry",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Scientific/Engineering :: Mathematics",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
 ]
 

@@ -1,0 +1,93 @@
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[project]
+authors = [
+    { name = "HJ van Veen", email = "info@mlwave.com" },
+    { name = "Nathaniel Saul", email = "nat@saulgill.com" },
+    { name = "David Eargle", email = "dave@daveeargle.com" },
+    { name = "Sam Mangham" },
+]
+name = "kmapper"
+version = "2.1.0"
+description = "Python implementation of Mapper algorithm for Topological Data Analysis."
+readme = "README.md"
+maintainers = [
+    { name = "Chris Tralie", email = "chris.tralie@gmail.com" },
+    { name = "Michael Catanzaro", email = "catanzaromj@pm.me" },
+]
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+
+dependencies = ["scikit-learn>=1.2", "numpy>=1.23", "scipy>=1.9", "Jinja2>=3"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python",
+]
+
+keywords = [
+    "mapper",
+    "topology data analysis",
+    "algebraic topology",
+    "unsupervised learning",
+]
+
+[project.optional-dependencies]
+# needed for kmapper.plotlyviz: `pip install "kmapper[plotly]"`
+plotly = ["igraph", "plotly", "ipywidgets"]
+
+[dependency-groups]
+test = [
+    "pytest",
+    "pytest-cov",
+    "anywidget",
+    "networkx",
+    "matplotlib",
+    "igraph",
+    "plotly",
+    "ipywidgets",
+]
+docs = [
+    "sktda_docs_config",
+    "sphinx",
+    "pandas",
+    "sphinx-gallery",
+    # for building docs for plotlyviz stuff
+    "networkx",
+    "matplotlib",
+    "igraph",
+    "plotly",
+    "ipykernel",
+    "ipywidgets",
+    "ipython",
+    "nbsphinx",
+]
+lint = ["ruff"]
+# `uv sync` installs the `dev` group by default
+dev = [
+    { include-group = "test" },
+    { include-group = "docs" },
+    { include-group = "lint" },
+]
+
+[project.urls]
+Homepage = "https://kepler-mapper.scikit-tda.org"
+Documentation = "https://kepler-mapper.scikit-tda.org"
+Repository = "https://github.com/scikit-tda/kepler-mapper"
+Issues = "https://github.com/scikit-tda/kepler-mapper/issues"
+Changelog = "https://github.com/scikit-tda/kepler-mapper/blob/master/RELEASE.md"
+
+[tool.coverage.run]
+branch = true

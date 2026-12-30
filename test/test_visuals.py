@@ -1,4 +1,5 @@
 import os
+import re
 import numbers
 import json
 import pytest
@@ -266,23 +267,26 @@ class TestVisualHelpers:
 
         assert len(color_values) == len(nodes["a"]) + len(nodes["b"]) + 1
 
-    def test_format_meta(self):
+    def test_format_meta_default(self):
         mapper = KeplerMapper()
         data = np.random.rand(1000, 10)
         lens = mapper.fit_transform(data, projection=[0])
         graph = mapper.map(lens, data)
         color_function_name = ["Row number"]
+        node_color_function = "mean"
 
-        fmt = _format_meta(graph, color_function_name)
+        fmt = _format_meta(graph, color_function_name, node_color_function)
         assert fmt["n_nodes"] == len(graph["nodes"])
+        assert fmt["color_function_name"] == color_function_name
+        assert fmt["node_color_function"] == node_color_function
+        assert "custom_meta" in fmt
+        assert "n_edges" in fmt
+        assert "n_total" in fmt
+        assert "n_unique" in fmt
 
-        assert "n_edges" in fmt.keys()
-        assert "n_total" in fmt.keys()
-
-        del fmt["custom_meta"]
-        vals = fmt.values()
-        for v in vals:
-            assert isinstance(v, numbers.Number)
+        for key in ("n_nodes", "n_edges", "n_total", "n_unique"):
+            assert isinstance(fmt[key], numbers.Number)
+        assert fmt["n_unique"] <= fmt["n_total"]
 
     def test_format_meta_with_meta(self):
         mapper = KeplerMapper()
@@ -302,6 +306,41 @@ class TestVisualHelpers:
         assert (
             mapper_summary["n_total"] <= 300 and mapper_summary["n_total"] >= 200
         ), "Some points become repeated in multiple nodes."
+
+    def test_projection_statistics_column_order(self):
+        lens = np.array([[0.0], [1.0], [5.0]])
+        stats = visuals._format_projection_statistics([0, 1, 2], lens, ["lens_0"])
+        assert stats == [{"name": "lens_0", "mean": 2.0, "max": 5.0, "min": 0.0}]
+
+        mapper = KeplerMapper()
+        data, _ = make_circles(100, random_state=0)
+        proj = mapper.fit_transform(data, projection=[0])
+        graph = mapper.map(proj, data)
+        html = mapper.visualize(
+            graph, lens=proj, lens_names=["lens_0"], save_file=False
+        )
+
+        proj_section = re.search(
+            r"<h3>Projection Statistics</h3>.*?<thead>(.*?)</thead>",
+            html,
+            re.DOTALL,
+        )
+        assert proj_section is not None
+        headers = [
+            re.sub(r"<[^>]+>", "", th).strip()
+            for th in re.findall(r"<th[^>]*>(.*?)</th>", proj_section.group(1), re.DOTALL)
+        ]
+        assert headers == ["Lens", "Mean", "Min", "Max"]
+
+        js_match = re.search(
+            r"function do_projection_stats.*?column_order\s*=\s*\[([^\]]+)\]",
+            html,
+            re.DOTALL,
+        )
+        assert js_match is not None
+        js_cols = re.findall(r"'([^']+)'", js_match.group(1))
+        assert js_cols == ["name", "mean", "min", "max"]
+        assert [h.lower() for h in headers[1:]] == js_cols[1:]
 
     def test_node_color_function_must_be_np_function(self, sc):
         mapper = KeplerMapper()
